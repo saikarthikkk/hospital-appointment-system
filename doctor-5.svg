@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bg_doctor-5_svg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fce7f3"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" fill="url(#bg_doctor-5_svg)"/>
+  <circle cx="165" cy="35" r="28" fill="#2563eb" opacity="0.08"/>
+  <circle cx="30" cy="170" r="35" fill="#2563eb" opacity="0.07"/>
+
+  <!-- White Coat & Scrubs -->
+  <path d="M44 200 C44 156, 68 138, 100 138 C132 138, 156 156, 156 200 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M84 138 L100 174 L116 138 Z" fill="#2563eb"/>
+  <path d="M84 138 L74 176 L92 170 Z" fill="#f1f5f9"/>
+  <path d="M116 138 L126 176 L108 170 Z" fill="#f1f5f9"/>
+
+  <!-- Neck & Face -->
+  <rect x="90" y="116" width="20" height="26" rx="8" fill="#f1c27d"/>
+  
+        <path d="M74 88 C74 52, 126 52, 126 88 L130 124 C122 128, 118 118, 118 110 L82 110 C82 118, 78 128, 70 124 Z" fill="#4a2c2a"/>
+        
+  <circle cx="100" cy="95" r="26" fill="#f1c27d"/>
+  <!-- Eyes & Smile -->
+  <circle cx="91" cy="94" r="2.4" fill="#1e293b"/>
+  <circle cx="109" cy="94" r="2.4" fill="#1e293b"/>
+  <path d="M93 106 Q100 112 107 106" stroke="#9a3412" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Stethoscope -->
+  <path d="M78 144 C78 166, 86 176, 98 176 C112 176, 122 164, 122 144" stroke="#334155" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  <circle cx="122" cy="166" r="6" fill="#0f4c81" stroke="#ffffff" stroke-width="2"/>
+  <!-- ID Badge -->
+  <rect x="64" y="166" width="16" height="12" rx="2" fill="#2563eb" opacity="0.85"/>
+  <line x1="67" y1="170" x2="77" y2="170" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="67" y1="174" x2="74" y2="174" stroke="#ffffff" stroke-width="1.5"/>
+</svg>

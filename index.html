@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedCare Multispecialty Hospital — Your Health, Our Priority</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.svg" alt="MedCare Logo">
+        <div class="brand-text">
+          <span class="brand-name">MedCare Hospital</span>
+          <span class="brand-tagline">Multispecialty Healthcare</span>
+        </div>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu">&#9776;</button>
+
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="doctors.html">Doctors</a></li>
+          <li><a href="about.html#services">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions" id="nav-actions">
+          <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+          <a href="appointment.html" class="btn btn-primary btn-sm">Book Appointment</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="section-badge">24/7 Trusted Multispecialty Care</span>
+          <h1 class="hero-title">Your Health, Our Priority</h1>
+          <p class="hero-subtitle">
+            Experience compassionate, technology-driven healthcare with board-certified specialists.
+            Schedule consultations online in seconds, manage visits effortlessly, and receive timely care.
+          </p>
+          <div class="hero-actions">
+            <a href="appointment.html" class="btn btn-primary btn-lg">Book Appointment</a>
+            <a href="doctors.html" class="btn btn-outline btn-lg">Find a Doctor</a>
+          </div>
+          <div class="hero-highlights">
+            <span>&#10004; Instant Slot Confirmation</span>
+            <span>&#10004; 8+ Medical Specialties</span>
+            <span>&#10004; 24/7 Emergency Support</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/images/hero-hospital.svg" alt="MedCare Hospital Modern Healthcare Illustration">
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Medical Departments -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Centers of Excellence</span>
+          <h2>Featured Medical Departments</h2>
+          <p>Comprehensive diagnostic and therapeutic care delivered by experienced clinical teams.</p>
+        </div>
+
+        <div class="grid-4">
+          <a href="doctors.html?department=Cardiology" class="card card-hover dept-card">
+            <div class="dept-icon">&#10084;</div>
+            <h3>Cardiology</h3>
+            <p>Preventive cardiology, ECG, echocardiography, and advanced cardiac care.</p>
+          </a>
+          <a href="doctors.html?department=Neurology" class="card card-hover dept-card">
+            <div class="dept-icon">&#9889;</div>
+            <h3>Neurology</h3>
+            <p>Diagnosis and treatment for migraines, stroke recovery, and nerve disorders.</p>
+          </a>
+          <a href="doctors.html?department=Orthopedics" class="card card-hover dept-card">
+            <div class="dept-icon">&#9877;</div>
+            <h3>Orthopedics</h3>
+            <p>Joint replacement, sports injuries, spine care, and fracture rehabilitation.</p>
+          </a>
+          <a href="doctors.html?department=Pediatrics" class="card card-hover dept-card">
+            <div class="dept-icon">&#9733;</div>
+            <h3>Pediatrics</h3>
+            <p>Complete newborn, child wellness, vaccination, and adolescent medical care.</p>
+          </a>
+          <a href="doctors.html?department=Dermatology" class="card card-hover dept-card">
+            <div class="dept-icon">&#10022;</div>
+            <h3>Dermatology</h3>
+            <p>Clinical skin care, allergy testing, and modern dermatological treatments.</p>
+          </a>
+          <a href="doctors.html?department=Dentistry" class="card card-hover dept-card">
+            <div class="dept-icon">&#9826;</div>
+            <h3>Dentistry</h3>
+            <p>Painless root canals, dental implants, orthodontics, and preventive oral hygiene.</p>
+          </a>
+          <a href="doctors.html?department=General%20Medicine" class="card card-hover dept-card">
+            <div class="dept-icon">&#10010;</div>
+            <h3>General Medicine</h3>
+            <p>Primary consultations, chronic disease management, and preventive screenings.</p>
+          </a>
+          <a href="doctors.html?department=Ophthalmology" class="card card-hover dept-card">
+            <div class="dept-icon">&#9673;</div>
+            <h3>Ophthalmology</h3>
+            <p>Cataract care, glaucoma screening, vision correction, and pediatric eye clinics.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Doctors (Hydrated dynamically from LocalStorage) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Meet Our Specialists</span>
+          <h2>Featured Doctors</h2>
+          <p>Consult with highly experienced physicians across every major medical discipline.</p>
+        </div>
+
+        <div class="grid-4" id="featured-doctors-grid"></div>
+
+        <div class="text-center mt-3">
+          <a href="doctors.html" class="btn btn-outline">View All Doctors &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hospital Statistics -->
+    <section class="stats-band">
+      <div class="container grid-4">
+        <div class="stat-item">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Specialist Doctors</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">25,000+</div>
+          <div class="stat-label">Happy Patients</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">15+</div>
+          <div class="stat-label">Clinical Departments</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">24/7</div>
+          <div class="stat-label">Emergency &amp; ICU Care</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Patient Testimonials -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Patient Stories</span>
+          <h2>What Our Patients Say</h2>
+          <p>Trusted by families for transparent care, minimal wait times, and clinical excellence.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card testimonial-card">
+            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="testimonial-quote">
+              "Booking my father's cardiology consultation took less than two minutes. Dr. Aarav Sharma explained every test result with patience and clarity."
+            </p>
+            <div class="testimonial-author">
+              Rohan Mehta
+              <span class="testimonial-role">Cardiology Patient</span>
+            </div>
+          </article>
+
+          <article class="card testimonial-card">
+            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="testimonial-quote">
+              "The online slot system saved us hours of waiting. I could even reschedule our pediatric visit directly from the patient dashboard."
+            </p>
+            <div class="testimonial-author">
+              Sneha Kapoor
+              <span class="testimonial-role">Dermatology &amp; Pediatrics</span>
+            </div>
+          </article>
+
+          <article class="card testimonial-card">
+            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="testimonial-quote">
+              "Spotless facilities, polite nursing staff, and thorough orthopedic care. My knee recovery plan was structured and easy to follow."
+            </p>
+            <div class="testimonial-author">
+              Arjun Rawat
+              <span class="testimonial-role">Orthopedics Patient</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>MedCare Multispecialty Hospital</h4>
+          <p style="font-size:0.9rem;line-height:1.65;">
+            Delivering compassionate, modern healthcare with seamless digital appointment booking and patient-first clinical standards.
+          </p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="doctors.html">Our Doctors</a></li>
+            <li><a href="appointment.html">Book Appointment</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Portals</h4>
+          <ul>
+            <li><a href="login.html">Patient Login</a></li>
+            <li><a href="register.html">Patient Registration</a></li>
+            <li><a href="patient-dashboard.html">Patient Dashboard</a></li>
+            <li><a href="login.html?tab=admin">Admin Login</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact Information</h4>
+          <ul>
+            <li>120 Health Avenue, Rajpur Road, Dehradun</li>
+            <li>Emergency: +91 135 274 9900</li>
+            <li>Email: care@medcarehospital.org</li>
+            <li>OPD: Mon–Sat, 8:00 AM – 8:00 PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 MedCare Multispecialty Hospital. All rights reserved.</span>
+        <span>Hospital Appointment Management System</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

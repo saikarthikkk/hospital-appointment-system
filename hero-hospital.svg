@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" width="560" height="420">
+  <defs>
+    <linearGradient id="bgCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="blueBtn" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1d6fd6"/>
+      <stop offset="100%" stop-color="#0f4c81"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0f4c81" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect x="20" y="20" width="520" height="380" rx="28" fill="url(#bgCard)"/>
+  <circle cx="470" cy="85" r="55" fill="#bfdbfe" opacity="0.5"/>
+  <circle cx="85" cy="340" r="45" fill="#93c5fd" opacity="0.35"/>
+
+  <!-- Hospital Building -->
+  <g filter="url(#shadow)">
+    <rect x="145" y="95" width="270" height="225" rx="16" fill="#ffffff"/>
+    <rect x="230" y="65" width="100" height="42" rx="10" fill="url(#blueBtn)"/>
+    <path d="M275 74h10v8h8v10h-8v8h-10v-8h-8v-10h8z" fill="#ffffff"/>
+    <!-- Windows -->
+    <rect x="172" y="128" width="44" height="32" rx="6" fill="#e0f2fe"/>
+    <rect x="230" y="128" width="44" height="32" rx="6" fill="#e0f2fe"/>
+    <rect x="288" y="128" width="44" height="32" rx="6" fill="#e0f2fe"/>
+    <rect x="346" y="128" width="44" height="32" rx="6" fill="#e0f2fe"/>
+
+    <rect x="172" y="176" width="44" height="32" rx="6" fill="#e0f2fe"/>
+    <rect x="230" y="176" width="44" height="32" rx="6" fill="#bae6fd"/>
+    <rect x="288" y="176" width="44" height="32" rx="6" fill="#bae6fd"/>
+    <rect x="346" y="176" width="44" height="32" rx="6" fill="#e0f2fe"/>
+
+    <!-- Entrance -->
+    <rect x="242" y="236" width="76" height="84" rx="10" fill="#1d6fd6"/>
+    <rect x="252" y="246" width="24" height="74" rx="4" fill="#bae6fd" opacity="0.9"/>
+    <rect x="284" y="246" width="24" height="74" rx="4" fill="#bae6fd" opacity="0.9"/>
+    <rect x="172" y="236" width="50" height="36" rx="6" fill="#e0f2fe"/>
+    <rect x="338" y="236" width="50" height="36" rx="6" fill="#e0f2fe"/>
+  </g>
+
+  <!-- Floating Appointment Card Left -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="195" width="165" height="92" rx="14" fill="#ffffff"/>
+    <circle cx="64" cy="226" r="15" fill="#dcfce7"/>
+    <path d="M58 226l4 4 9-9" stroke="#15803d" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="88" y="222" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Instant Booking</text>
+    <text x="88" y="238" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#64748b">Confirmed in seconds</text>
+    <rect x="50" y="256" width="136" height="16" rx="8" fill="#eff6ff"/>
+    <rect x="50" y="256" width="96" height="16" rx="8" fill="#1d6fd6"/>
+  </g>
+
+  <!-- Floating Heartbeat Card Right -->
+  <g filter="url(#shadow)">
+    <rect x="368" y="110" width="156" height="84" rx="14" fill="#ffffff"/>
+    <text x="384" y="134" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0f4c81">24/7 Care Support</text>
+    <path d="M384 166 L410 166 L420 146 L432 180 L444 156 L454 166 L508 166" stroke="#0ea5e9" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Bottom Ground Line -->
+  <rect x="90" y="320" width="380" height="6" rx="3" fill="#93c5fd" opacity="0.6"/>
+</svg>

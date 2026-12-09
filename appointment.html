@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Appointment — MedCare Multispecialty Hospital</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.svg" alt="MedCare Logo">
+        <div class="brand-text">
+          <span class="brand-name">MedCare Hospital</span>
+          <span class="brand-tagline">Multispecialty Healthcare</span>
+        </div>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu">&#9776;</button>
+
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="doctors.html">Doctors</a></li>
+          <li><a href="about.html#services">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions" id="nav-actions">
+          <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+          <a href="appointment.html" class="btn btn-primary btn-sm">Book Appointment</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Banner -->
+    <section class="page-banner">
+      <div class="container">
+        <h1>Book an Appointment</h1>
+        <p>Select your preferred department, specialist, date, and open consultation time slot.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Appointment Booking Form -->
+        <div id="booking-form-wrapper" class="card" style="max-width:860px;margin:0 auto;padding:32px;">
+          <h2 style="font-size:1.45rem;margin-bottom:6px;">Patient &amp; Consultation Details</h2>
+          <p class="text-muted mb-3" style="font-size:0.92rem;">
+            Fields marked with <span class="required-star">*</span> are required. Booked time slots are automatically disabled.
+          </p>
+
+          <form id="appointment-form" novalidate>
+            <div class="form-grid">
+              <!-- Patient Name -->
+              <div class="form-group">
+                <label class="form-label" for="apt-name">Patient Full Name <span class="required-star">*</span></label>
+                <input type="text" id="apt-name" class="form-control" placeholder="e.g., Rohan Mehta" required>
+                <span class="error-text" id="err-apt-name"></span>
+              </div>
+
+              <!-- Email -->
+              <div class="form-group">
+                <label class="form-label" for="apt-email">Email Address <span class="required-star">*</span></label>
+                <input type="email" id="apt-email" class="form-control" placeholder="e.g., rohan@example.com" required>
+                <span class="error-text" id="err-apt-email"></span>
+              </div>
+
+              <!-- Phone -->
+              <div class="form-group">
+                <label class="form-label" for="apt-phone">Phone Number (10 digits) <span class="required-star">*</span></label>
+                <input type="tel" id="apt-phone" class="form-control" placeholder="e.g., 9876543210" maxlength="15" required>
+                <span class="error-text" id="err-apt-phone"></span>
+              </div>
+
+              <!-- Age & Gender -->
+              <div class="form-group">
+                <label class="form-label" for="apt-age">Age <span class="required-star">*</span></label>
+                <input type="number" id="apt-age" class="form-control" placeholder="e.g., 28" min="1" max="120" required>
+                <span class="error-text" id="err-apt-age"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="apt-gender">Gender <span class="required-star">*</span></label>
+                <select id="apt-gender" class="form-control" required>
+                  <option value="">-- Select Gender --</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+                <span class="error-text" id="err-apt-gender"></span>
+              </div>
+
+              <!-- Department -->
+              <div class="form-group">
+                <label class="form-label" for="apt-department">Select Department <span class="required-star">*</span></label>
+                <select id="apt-department" class="form-control" required>
+                  <option value="">-- Select Department --</option>
+                </select>
+                <span class="error-text" id="err-apt-department"></span>
+              </div>
+
+              <!-- Doctor -->
+              <div class="form-group">
+                <label class="form-label" for="apt-doctor">Select Doctor <span class="required-star">*</span></label>
+                <select id="apt-doctor" class="form-control" required>
+                  <option value="">-- Select Doctor --</option>
+                </select>
+                <span class="error-text" id="err-apt-doctor"></span>
+              </div>
+
+              <!-- Date -->
+              <div class="form-group">
+                <label class="form-label" for="apt-date">Appointment Date <span class="required-star">*</span></label>
+                <input type="date" id="apt-date" class="form-control" required>
+                <span class="error-text" id="err-apt-date"></span>
+              </div>
+
+              <!-- Available Time Slots -->
+              <div class="form-group full-width">
+                <label class="form-label">Select Available Time Slot <span class="required-star">*</span></label>
+                <input type="hidden" id="apt-time-slot">
+                <div class="slot-grid" id="time-slot-grid"></div>
+                <div class="slot-legend">
+                  <span><span class="legend-dot" style="background:#ffffff;border:1.5px solid #94a3b8;"></span>Available</span>
+                  <span><span class="legend-dot" style="background:#1d6fd6;"></span>Selected</span>
+                  <span><span class="legend-dot" style="background:#cbd5e1;"></span>Already Booked</span>
+                </div>
+                <span class="error-text" id="err-apt-slot"></span>
+              </div>
+
+              <!-- Reason -->
+              <div class="form-group full-width">
+                <label class="form-label" for="apt-reason">Reason for Appointment <span class="required-star">*</span></label>
+                <textarea id="apt-reason" class="form-control" placeholder="Briefly describe your symptoms or consultation purpose..." required></textarea>
+                <span class="error-text" id="err-apt-reason"></span>
+              </div>
+            </div>
+
+            <div class="mt-2" style="display:flex;gap:12px;flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary btn-lg">Confirm Appointment</button>
+              <a href="doctors.html" class="btn btn-light btn-lg">Browse Doctors</a>
+            </div>
+          </form>
+        </div>
+
+        <!-- Booking Confirmation Panel (Shown after successful booking) -->
+        <div id="booking-confirmation-wrapper" class="confirmation-card hidden">
+          <div class="confirmation-icon">&#10004;</div>
+          <h2 class="text-center" style="margin-bottom:8px;">Appointment Booked Successfully!</h2>
+          <p class="text-center text-muted">
+            Your booking has been saved. Please note your unique Appointment ID for hospital check-in.
+          </p>
+
+          <div class="summary-grid">
+            <div class="summary-item"><span>Appointment ID</span><strong id="conf-id"></strong></div>
+            <div class="summary-item"><span>Status</span><strong id="conf-status"></strong></div>
+            <div class="summary-item"><span>Patient Name</span><strong id="conf-patient"></strong></div>
+            <div class="summary-item"><span>Doctor</span><strong id="conf-doctor"></strong></div>
+            <div class="summary-item"><span>Department</span><strong id="conf-department"></strong></div>
+            <div class="summary-item"><span>Consultation Fee</span><strong id="conf-fee"></strong></div>
+            <div class="summary-item"><span>Appointment Date</span><strong id="conf-date"></strong></div>
+            <div class="summary-item"><span>Time Slot</span><strong id="conf-time"></strong></div>
+          </div>
+
+          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+            <a href="patient-dashboard.html" class="btn btn-primary">Go to Patient Dashboard</a>
+            <button type="button" id="book-another-btn" class="btn btn-outline">Book Another Appointment</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>MedCare Multispecialty Hospital</h4>
+          <p style="font-size:0.9rem;">Delivering compassionate, modern healthcare with seamless digital appointment booking.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="doctors.html">Our Doctors</a></li>
+            <li><a href="appointment.html">Book Appointment</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Portals</h4>
+          <ul>
+            <li><a href="login.html">Patient Login</a></li>
+            <li><a href="register.html">Patient Registration</a></li>
+            <li><a href="patient-dashboard.html">Patient Dashboard</a></li>
+            <li><a href="login.html?tab=admin">Admin Login</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact Information</h4>
+          <ul>
+            <li>120 Health Avenue, Rajpur Road, Dehradun</li>
+            <li>Emergency: +91 135 274 9900</li>
+            <li>Email: care@medcarehospital.org</li>
+            <li>OPD: Mon–Sat, 8:00 AM – 8:00 PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 MedCare Multispecialty Hospital. All rights reserved.</span>
+        <span>Hospital Appointment Management System</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/appointments.js"></script>
+</body>
+</html>

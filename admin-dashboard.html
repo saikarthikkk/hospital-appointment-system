@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — MedCare Multispecialty Hospital</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.svg" alt="MedCare Logo">
+        <div class="brand-text">
+          <span class="brand-name">MedCare Hospital</span>
+          <span class="brand-tagline">Admin Control Center</span>
+        </div>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu">&#9776;</button>
+
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="doctors.html">Doctors</a></li>
+          <li><a href="appointment.html">Booking</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions" id="nav-actions"></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="admin-dashboard-root">
+    <section class="page-banner">
+      <div class="container">
+        <h1>Hospital Admin Dashboard</h1>
+        <p>Manage doctors, confirm or cancel appointments, inspect registered patients, and track live hospital analytics.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- 6 Overview KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Registered Patients</div>
+            <div class="kpi-value" id="admin-kpi-patients">0</div>
+          </div>
+          <div class="kpi-card kpi-info">
+            <div class="kpi-label">Total Doctors</div>
+            <div class="kpi-value" id="admin-kpi-doctors">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Appointments</div>
+            <div class="kpi-value" id="admin-kpi-appointments">0</div>
+          </div>
+          <div class="kpi-card kpi-warning">
+            <div class="kpi-label">Pending</div>
+            <div class="kpi-value" id="admin-kpi-pending">0</div>
+          </div>
+          <div class="kpi-card kpi-success">
+            <div class="kpi-label">Confirmed</div>
+            <div class="kpi-value" id="admin-kpi-confirmed">0</div>
+          </div>
+          <div class="kpi-card kpi-danger">
+            <div class="kpi-label">Cancelled</div>
+            <div class="kpi-value" id="admin-kpi-cancelled">0</div>
+          </div>
+        </div>
+
+        <!-- Visual Statistics Charts -->
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h3>Appointment Status Breakdown</h3>
+            <div class="donut-layout">
+              <canvas id="status-donut-canvas" width="170" height="170"></canvas>
+              <div class="chart-legend" id="status-chart-legend"></div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3>Appointments by Department</h3>
+            <div class="bar-chart" id="dept-bar-chart"></div>
+          </div>
+        </div>
+
+        <!-- Management Tabs -->
+        <div class="tab-nav">
+          <button type="button" class="tab-btn admin-tab-btn active" data-tab="appointments">Appointments</button>
+          <button type="button" class="tab-btn admin-tab-btn" data-tab="doctors">Doctors</button>
+          <button type="button" class="tab-btn admin-tab-btn" data-tab="patients">Patients</button>
+          <button type="button" class="tab-btn admin-tab-btn" data-tab="messages">Contact Inquiries</button>
+        </div>
+
+        <!-- Tab 1: Appointments Management -->
+        <div class="tab-panel admin-tab-panel active" id="tab-appointments">
+          <div class="filter-bar">
+            <input type="text" id="admin-apt-search" class="form-control" placeholder="Search by Appointment ID, patient, or doctor...">
+            <select id="admin-apt-status-filter" class="form-control" style="max-width:200px;">
+              <option value="all">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+            <select id="admin-apt-dept-filter" class="form-control" style="max-width:220px;">
+              <option value="all">All Departments</option>
+            </select>
+          </div>
+          <div id="admin-appointments-table"></div>
+        </div>
+
+        <!-- Tab 2: Doctors Management -->
+        <div class="tab-panel admin-tab-panel" id="tab-doctors">
+          <div class="dashboard-header">
+            <h2 style="font-size:1.3rem;">Manage Doctors Directory</h2>
+            <button type="button" id="add-doctor-btn" class="btn btn-primary btn-sm">+ Add New Doctor</button>
+          </div>
+          <div id="admin-doctors-table"></div>
+        </div>
+
+        <!-- Tab 3: Patients Directory -->
+        <div class="tab-panel admin-tab-panel" id="tab-patients">
+          <div class="filter-bar">
+            <input type="text" id="admin-patient-search" class="form-control" placeholder="Search registered patients by name, email, phone, or ID...">
+          </div>
+          <div id="admin-patients-table"></div>
+        </div>
+
+        <!-- Tab 4: Contact Inquiries -->
+        <div class="tab-panel admin-tab-panel" id="tab-messages">
+          <div id="admin-messages-table"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add / Edit Doctor Modal -->
+  <div class="modal-backdrop" id="doctor-form-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="doctor-modal-title">Add New Doctor</h3>
+        <button type="button" class="modal-close" data-close-modal="doctor-form-modal">&times;</button>
+      </div>
+      <form id="admin-doctor-form">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label class="form-label" for="doc-name">Doctor Full Name <span class="required-star">*</span></label>
+              <input type="text" id="doc-name" class="form-control" placeholder="e.g., Dr. Rahul Sen" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-specialization">Specialization <span class="required-star">*</span></label>
+              <select id="doc-specialization" class="form-control" required>
+                <option value="">-- Select Department --</option>
+                <option value="Cardiology">Cardiology</option>
+                <option value="Dermatology">Dermatology</option>
+                <option value="Neurology">Neurology</option>
+                <option value="Orthopedics">Orthopedics</option>
+                <option value="Pediatrics">Pediatrics</option>
+                <option value="Dentistry">Dentistry</option>
+                <option value="General Medicine">General Medicine</option>
+                <option value="Ophthalmology">Ophthalmology</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-qualification">Qualification</label>
+              <input type="text" id="doc-qualification" class="form-control" placeholder="e.g., MBBS, MD">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-experience">Experience (Years) <span class="required-star">*</span></label>
+              <input type="number" id="doc-experience" class="form-control" min="0" max="60" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="doc-fee">Consultation Fee (₹) <span class="required-star">*</span></label>
+              <input type="number" id="doc-fee" class="form-control" min="0" required>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label" for="doc-days">Available Days <span class="required-star">*</span></label>
+              <input type="text" id="doc-days" class="form-control" placeholder="e.g., Mon, Wed, Fri" required>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label" for="doc-bio">Short Biography</label>
+              <textarea id="doc-bio" class="form-control" placeholder="Brief summary of doctor's clinical expertise..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light btn-sm" data-close-modal="doctor-form-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save Doctor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 MedCare Multispecialty Hospital. All rights reserved.</span>
+        <span>Administrator Portal</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
